@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디스커버 하동 | 하동군 종합 관광 정보 포털 & 일정 플래너</title>
+  <meta name="description" content="대한민국의 알프스라 불리는 청정 하동군을 방문해 보세요. 1,200년의 역사를 자랑하는 야생 녹차 문화, 천년 고찰, 맑은 섬진강, 그리고 나만의 일정을 계획할 수 있는 스마트 여행 일정표 빌더를 제공합니다.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-theme="light">
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="container">
+      <nav class="nav-container glass">
+        <a href="#" class="logo" onclick="switchSection('home')">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 22h20L12 2zm0 4.8L18.4 19H5.6L12 6.8zM12 9a3 3 0 00-3 3v2a3 3 0 006 0v-2a3 3 0 00-3-3zm1 5a1 1 0 11-2 0v-2a1 1 0 112 0v2z"/>
+          </svg>
+          디스커버 하동
+        </a>
+        
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" onclick="switchSection('home')">홈</a></li>
+          <li><a href="#explore" class="nav-link" onclick="switchSection('explore')">관광지 탐색</a></li>
+          <li><a href="#tea-gastronomy" class="nav-link" onclick="switchSection('tea-gastronomy')">녹차와 음식</a></li>
+          <li><a href="#planner" class="nav-link" onclick="switchSection('planner')">일정 플래너</a></li>
+          <li><a href="#guide" class="nav-link" onclick="switchSection('guide')">여행 정보</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <!-- Dark/Light Theme Toggle -->
+          <button class="theme-toggle" id="theme-btn" title="화면 테마 변경" aria-label="화면 테마 변경">
+            <i data-lucide="moon"></i>
+          </button>
+
+          <!-- Language Selector (Korean Default) -->
+          <div class="lang-dropdown-wrapper">
+            <button class="lang-select-btn" id="lang-btn" title="언어 선택" aria-label="언어 선택">
+              <i data-lucide="languages"></i>
+            </button>
+            <div class="lang-dropdown glass" id="lang-menu">
+              <div class="lang-option" onclick="changeLang('ko')">한국어 (KO)</div>
+              <div class="lang-option" onclick="changeLang('en')">English (EN)</div>
+              <div class="lang-option" onclick="changeLang('ja')">日本語 (JA)</div>
+              <div class="lang-option" onclick="changeLang('zh')">简体中文 (ZH)</div>
+            </div>
+          </div>
+
+          <!-- Trip Planner Button -->
+          <button class="cta-btn" onclick="switchSection('planner')">
+            <i data-lucide="calendar-days"></i> 일정 만들기
+          </button>
+
+          <!-- Mobile Burger Icon -->
+          <div class="menu-btn" id="burger-btn" onclick="toggleMobileMenu()">
+            <i data-lucide="menu"></i>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW -->
+  <main class="container">
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <img src="assets/hadong_hero.png" alt="하동 지리산 야생 녹차 밭 전경" class="hero-bg">
+      <div class="hero-overlay"></div>
+      
+      <!-- Top widgets (Weather & Clock) -->
+      <div class="hero-widgets">
+        <div class="hero-widget-card glass">
+          <div class="hero-widget-icon" id="weather-icon">
+            <i data-lucide="sun" class="weather-sun"></i>
+          </div>
+          <div class="hero-widget-info">
+            <h4>하동 기온</h4>
+            <p id="weather-temp">24.5°C</p>
+          </div>
+        </div>
+        <div class="hero-widget-card glass">
+          <div class="hero-widget-icon">
+            <i data-lucide="clock"></i>
+          </div>
+          <div class="hero-widget-info">
+            <h4>현재 시각</h4>
+            <p id="local-time">오전 11:03</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles"></i> 대한민국의 알프스, 슬로시티 하동
+        </div>
+        <h1>가공되지 않은 자연,<br>오랜 역사의 숨결</h1>
+        <p>복잡하고 바쁜 도시를 벗어나 보세요. 푸르른 지리산의 깊은 산세, 굽이치는 섬진강, 그리고 1,200년 동안 이어져 온 야생 녹차의 향기가 함께하는 평화로운 힐링 안식처 하동입니다.</p>
+        
+        <!-- Hero search widget -->
+        <div class="hero-search-wrapper">
+          <input type="text" id="hero-search" placeholder="녹차밭, 사찰, 짚와이어 등을 검색해 보세요..." onkeydown="handleHeroSearch(event)">
+          <button onclick="triggerHeroSearch()">
+            <i data-lucide="search"></i> 명소 검색
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: HOME -->
+    <div id="home" class="page-section active">
+      <div class="section-header">
+        <span class="sub">하동에 오신 것을 환영합니다</span>
+        <h2>바쁜 일상을 멈추고 치유하는 시간</h2>
+        <p>하동군은 대한민국 최고의 국제 슬로시티(Cittaslow) 인증 도시입니다. 지친 마음을 다스리는 사색, 자연 친화적인 유기농 삶, 그리고 즐거운 모험을 함께 누려보세요.</p>
+      </div>
+
+      <!-- Highlights Banner (Wild tea story) -->
+      <div class="highlight-banner">
+        <div class="highlight-img-wrapper">
+          <img src="assets/hadong_tea.png" alt="하동 전통 녹차 다도 예절" class="highlight-img">
+        </div>
+        <div class="highlight-content">
+          <span class="highlight-tag">녹차 문화</span>
+          <h3>우리나라 최초의 야생 녹차 시배지</h3>
+          <p>서기 828년 신라 흥덕왕 때 당나라에서 가져온 녹차 씨앗을 왕의 명령으로 지리산 화개 계곡에 처음 심은 것이 하동 녹차의 시작입니다. 가파르고 rocky한 화강암 산비탈에서 야생 상태로 자라난 차나무 잎을 대대로 계승된 손 가마 덖음 방식으로 직접 가공하여 탁월한 향과 맛을 보존합니다.</p>
+          <a href="#tea-gastronomy" class="cta-btn" onclick="switchSection('tea-gastronomy')" style="align-self: flex-start;">
+            <i data-lucide="cup-soda"></i> 녹차 문화 투어 보기
+          </a>
+        </div>
+      </div>
+
+      <!-- Short categories layout -->
+      <div class="section-header">
+        <span class="sub">나만의 여행 스타일 선택</span>
+        <h2>추천 테마 코스</h2>
+      </div>
+      
+      <div class="grid-3">
+        <!-- Culture -->
+        <div class="attraction-card" style="cursor: pointer;" onclick="switchSection('explore'); filterByTag('culture')">
+          <div class="card-img-wrapper">
+            <img src="assets/hadong_samseonggung.png" alt="문화 역사 카테고리" class="card-img">
+            <span class="card-badge">문화/역사</span>
+          </div>
+          <div class="card-body">
+            <h3>천년 고찰과 신비한 소도</h3>
+            <p>지리산 깊은 계곡 속 은은하게 울려 퍼지는 풍경 소리와 수만 개의 돌로 쌓아 올린 고대 돌성의 장엄한 신비로움을 느껴보세요.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i data-lucide="landmark"></i> 문화유산</span>
+              <span class="card-link">명소 보기 <i data-lucide="arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nature -->
+        <div class="attraction-card" style="cursor: pointer;" onclick="switchSection('explore'); filterByTag('nature')">
+          <div class="card-img-wrapper">
+            <img src="assets/hadong_hero.png" alt="자연 힐링 카테고리" class="card-img">
+            <span class="card-badge">자연/힐링</span>
+          </div>
+          <div class="card-body">
+            <h3>지리산 숲과 맑은 섬진강</h3>
+            <p>청량한 솔바람을 맞으며 산책하고, 봄이면 온통 벚꽃 터널로 변하는 화개 십리벚꽃길과 맑은 섬진강변 은빛 모래밭을 만나보세요.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i data-lucide="trees"></i> 자연치유</span>
+              <span class="card-link">자연경관 보기 <i data-lucide="arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adventure -->
+        <div class="attraction-card" style="cursor: pointer;" onclick="switchSection('explore'); filterByTag('adventure')">
+          <div class="card-img-wrapper">
+            <img src="assets/hadong_samseonggung.png" alt="레저 액티비티 카테고리" class="card-img" style="filter: hue-rotate(50deg);">
+            <span class="card-badge">레저/액티비티</span>
+          </div>
+          <div class="card-body">
+            <h3>다도해 짚와이어 & 레일바이크</h3>
+            <p>해발 849m 금오산에서 바다를 향해 내리꽂는 아시아 최장 짚와이어의 짜릿함과 낭만적인 코스모스 철길 레일바이크를 경험해 보세요.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i data-lucide="zap"></i> 레저스포츠</span>
+              <span class="card-link">액티비티 보기 <i data-lucide="arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: EXPLORE -->
+    <div id="explore" class="page-section">
+      <div class="section-header">
+        <span class="sub">관광 명소 둘러보기</span>
+        <h2>하동 관광지 탐색</h2>
+        <p>다양한 테마 카테고리별로 필터링하여 하동을 대표하는 고유의 명소와 유적지, 재미있는 탐험 스폿들을 구경해 보세요.</p>
+      </div>
+
+      <div class="explore-controls">
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="filterByTag('all', this)">전체 명소</button>
+          <button class="filter-btn" onclick="filterByTag('nature', this)">자연/힐링</button>
+          <button class="filter-btn" onclick="filterByTag('culture', this)">문화/역사</button>
+          <button class="filter-btn" onclick="filterByTag('adventure', this)">레저/액티비티</button>
+        </div>
+        <div class="search-input-wrapper">
+          <i data-lucide="search"></i>
+          <input type="text" id="attraction-search-input" placeholder="이름이나 해시태그로 명소를 검색해 보세요..." oninput="handleSearch()">
+        </div>
+      </div>
+
+      <!-- Attraction Grid -->
+      <div class="grid-3" id="attractions-grid">
+        <!-- Dynamically populated via app.js -->
+      </div>
+    </div>
+
+    <!-- SECTION: TEA & GASTRONOMY -->
+    <div id="tea-gastronomy" class="page-section">
+      <div class="section-header">
+        <span class="sub">1,200년 야생차의 고장</span>
+        <h2>하동의 녹차 향기와 향토 별미</h2>
+        <p>화산재 성분의 토양과 섬진강 운무를 가득 머금고 자란 하동 야생차는 한국 차 문화의 정수입니다. 더불어 깨끗한 섬진강에서 얻은 최고의 미식도 함께 만나보세요.</p>
+      </div>
+
+      <div class="tea-hero">
+        <div class="tea-hero-content">
+          <h3>천년의 혼을 간직한 하동 전통 차</h3>
+          <p>하동의 야생 녹차는 채엽 시기와 가공법에 따라 우전(4월 말, 연하고 달콤함), 세작(5월 초, 맑고 고소함), 중작(5월 중순, 풍성한 풍미), 대작(5월 말, 떫은맛 조화 및 진함) 등으로 다양하게 분류됩니다.</p>
+          <p>화개 계곡의 화강암 비탈 틈새에 야생 상태로 뿌리내린 차나무들은 비료를 주지 않고 지리산 맑은 아침이슬만을 마시며 성장하여 맛의 맑고 묵직함이 다릅니다.</p>
+        </div>
+        <div class="tea-hero-img-wrapper">
+          <img src="assets/hadong_tea.png" alt="하동 녹차 시배지 야생 차밭" class="tea-hero-img">
+        </div>
+      </div>
+
+      <!-- Quiz Interactive Widget -->
+      <div class="tea-quiz-container">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <span class="sub">나에게 맞는 차 궁합 추천</span>
+          <h2>나에게 어울리는 하동 차 찾기</h2>
+          <p>3단계의 간단한 기분 및 입맛 테스트를 통해 현재 상태에 꼭 맞는 전통 차를 추천해 드립니다.</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="quiz-step active" id="quiz-step-1">
+          <h3>1. 선호하는 차의 맛을 골라주세요:</h3>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="nextQuizStep(1, 'mild-sweet')">
+              <span class="quiz-icon">🍯</span>
+              은은하고 부드러운 단맛
+            </button>
+            <button class="quiz-btn" onclick="nextQuizStep(1, 'fresh-grassy')">
+              <span class="quiz-icon">🍃</span>
+              싱그럽고 파릇한 풀 향
+            </button>
+            <button class="quiz-btn" onclick="nextQuizStep(1, 'robust-savory')">
+              <span class="quiz-icon">🪵</span>
+              구수하고 묵직한 감칠맛
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="quiz-step" id="quiz-step-2">
+          <h3>2. 현재 내 상태나 에너지 수준은 어떤가요?</h3>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="nextQuizStep(2, 'chill')">
+              <span class="quiz-icon">🧘</span>
+              차분한 쉼과 마음의 평화
+            </button>
+            <button class="quiz-btn" onclick="nextQuizStep(2, 'active')">
+              <span class="quiz-icon">⚡</span>
+              기분 전환과 활력 충전
+            </button>
+            <button class="quiz-btn" onclick="nextQuizStep(2, 'social')">
+              <span class="quiz-icon">💬</span>
+              가족/친구와의 편안한 대화
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="quiz-step" id="quiz-step-3">
+          <h3>3. 주로 언제 차를 즐기실 예정인가요?</h3>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="finishQuiz('morning')">
+              <span class="quiz-icon">🌅</span>
+              이른 아침 상쾌하게
+            </button>
+            <button class="quiz-btn" onclick="finishQuiz('afternoon')">
+              <span class="quiz-icon">☀️</span>
+              나른하고 평화로운 오후
+            </button>
+            <button class="quiz-btn" onclick="finishQuiz('night')">
+              <span class="quiz-icon">🌌</span>
+              하루를 채우고 숙면 전
+            </button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="quiz-step" id="quiz-result-view">
+          <div class="quiz-result">
+            <h3>나에게 추천하는 하동 차는...</h3>
+            <div class="quiz-result-card">
+              <h4 class="quiz-result-title" id="res-tea-name">세작 녹차 (Sejak)</h4>
+              <p class="quiz-result-desc" id="res-tea-desc">세작은 맑고 싱그러운 전통 녹차 맛을 선물합니다.</p>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                💡 다도 꿀팁: 적절한 다기와 온도를 확인하여 깊은 차 풍미를 이끌어내 보세요.
+              </div>
+            </div>
+            <button class="cta-btn" onclick="resetTeaQuiz()" style="margin: 0 auto;">
+              <i data-lucide="rotate-ccw"></i> 테스트 다시 하기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Gastronomy Grid -->
+      <div class="section-header">
+        <span class="sub">하동 로컬 푸드</span>
+        <h2>섬진강 맑은 물과 흙이 키운 맛</h2>
+        <p>1급수 청정 수역 섬진강과 비옥한 지리산 기슭에서 얻은 신선한 식재료로 차려낸 정갈한 향토 음식 목록입니다.</p>
+      </div>
+
+      <div class="grid-4" id="gastronomy-grid">
+        <!-- Marsh Clam Soup -->
+        <div class="food-card">
+          <img src="assets/hadong_tea.png" alt="섬진강 맑은 재첩국" class="food-img" style="filter: hue-rotate(90deg) saturate(0.8);">
+          <div class="food-body">
+            <span class="food-korean">재첩국 (Jaecheop-guk)</span>
+            <h3>시원한 섬진강 재첩국</h3>
+            <p>섬진강 하구 백사장 모래톱에서 자란 작고 영양이 풍부한 황금 재첩 조개를 우려낸 맑고 뽀얀 국입니다. 향긋한 부추가 듬뿍 들어가 국물 맛이 맑고 시원하여 해장에 일품입니다.</p>
+          </div>
+        </div>
+
+        <!-- Mitten Crab Stew -->
+        <div class="food-card">
+          <img src="assets/hadong_tea.png" alt="섬진강 참게탕" class="food-img" style="filter: hue-rotate(180deg) saturate(1.2);">
+          <div class="food-body">
+            <span class="food-korean">참게탕 (Chamge-tang)</span>
+            <h3>얼큰한 섬진강 참게탕</h3>
+            <p>섬진강 민물 참게와 우거지, 들깨가루, 전통 고추장을 풀어 오랜 시간 얼큰하고 걸쭉하게 끓여낸 찌개입니다. 참게 껍질 특유의 고소한 향과 참게 알의 깊은 단맛이 특징입니다.</p>
+          </div>
+        </div>
+
+        <!-- Sweet Smelt -->
+        <div class="food-card">
+          <img src="assets/hadong_tea.png" alt="섬진강 은어구이" class="food-img" style="filter: hue-rotate(240deg) saturate(0.6);">
+          <div class="food-body">
+            <span class="food-korean">은어구이/튀김 (Euneo-gui)</span>
+            <h3>향긋한 섬진강 은어구이</h3>
+            <p>1급수 맑은 모래 바닥에서 자라는 은어는 비린내가 없고 은은한 수박 향이 나는 귀한 고기입니다. 굵은 소금을 쳐 석쇠에 노릇하게 굽거나 튀겨 머리부터 꼬리까지 통째로 즐깁니다.</p>
+          </div>
+        </div>
+
+        <!-- Wild Mountain Herbs -->
+        <div class="food-card">
+          <img src="assets/hadong_tea.png" alt="지리산 산채비빔밥" class="food-img" style="filter: saturate(0.7);">
+          <div class="food-body">
+            <span class="food-korean">산채비빔밥 (Sanchae-bibimbap)</span>
+            <h3>지리산 산채비빔밥</h3>
+            <p>고사리, 도라지, 취나물 등 지리산 기슭의 맑은 산림에서 채취한 다양한 제철 산나물들을 흰 쌀밥 위에 얹어, 고소한 들기름과 고추장에 슥슥 비벼 먹는 한 그릇 보양식입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: TRIP PLANNER -->
+    <div id="planner" class="page-section">
+      <div class="section-header">
+        <span class="sub">나만의 하동 여행 동선 계획</span>
+        <h2>스마트 여행 일정표 플래너</h2>
+        <p>오른쪽 일정표의 일차별(1~3일차) 탭을 선택하고 왼쪽 카탈로그에서 명소를 클릭해 일정에 추가해 보세요. 자유롭게 노트를 적고 일정을 변경하여 나만의 완벽한 동선을 만들 수 있습니다.</p>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Sidebar: Attraction Catalog -->
+        <div class="planner-sidebar">
+          <h3>관광지 카탈로그</h3>
+          <div class="sidebar-attractions-list" id="sidebar-attractions-list">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+
+        <!-- Workspace: Timeline -->
+        <div class="planner-workspace">
+          <div class="planner-header-actions">
+            <!-- Day tabs selector -->
+            <div class="day-tabs" id="day-tabs-container">
+              <button class="day-tab active" onclick="switchPlannerDay(1)">1일차</button>
+              <button class="day-tab" onclick="switchPlannerDay(2)">2일차</button>
+              <button class="day-tab" onclick="switchPlannerDay(3)">3일차</button>
+            </div>
+            <!-- Export / Save Action Group -->
+            <div class="planner-action-group">
+              <button class="planner-btn btn-outline" onclick="clearItinerary()">
+                <i data-lucide="trash-2"></i> 일정 비우기
+              </button>
+              <button class="planner-btn btn-primary" onclick="printItinerary()">
+                <i data-lucide="printer"></i> 인쇄 / PDF 저장
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline Grid -->
+          <div class="timeline-container" id="timeline-container">
+            <!-- Dynamically populated with timeline items -->
+          </div>
+
+          <!-- Custom Item Form -->
+          <div class="custom-item-form">
+            <input type="text" id="custom-item-input" placeholder="직접 여행 일정 추가 (예: 하동역 도착, 렌터카 인수, 숙소 체크인...)">
+            <button class="cta-btn" onclick="addCustomPlannerItem()">
+              <i data-lucide="plus"></i> 일정 추가
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: PRACTICAL GUIDE -->
+    <div id="guide" class="page-section">
+      <div class="section-header">
+        <span class="sub">실용적인 여행자 가이드</span>
+        <h2>교통 정보 & 여행 필수 도구</h2>
+        <p>전국에서 하동군으로 접근하는 핵심 교통 경로, 필수 한국어 여행 회화 재생기, 환율 계산기 등을 통해 꼼꼼한 여행 준비를 시작하세요.</p>
+      </div>
+
+      <div class="guide-category-grid">
+        <!-- Left: Transit accordion & Phrases -->
+        <div>
+          <h3>하동군 찾아오는 방법</h3>
+          <br>
+          <div class="transit-accordion">
+            <!-- Seoul -->
+            <div class="accordion-item" onclick="toggleAccordion(this)">
+              <div class="accordion-header">
+                <h4><i data-lucide="train"></i> 서울/수도권에서 오는 방법</h4>
+                <i data-lucide="chevron-down" class="arrow"></i>
+              </div>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  <h5>방법 1: KTX 고속열차 이용 (가장 추천)</h5>
+                  <p><strong>서울역</strong> 또는 <strong>용산역</strong>에서 KTX 호남선 열차를 타고 <strong>순천역</strong>에 하차합니다(약 2시간 30분 소요). 순천역에서 경전선 무궁화호 열차로 환승하면 <strong>하동역</strong>에 약 30분 내로 도착할 수 있습니다.</p>
+                  <h5>방법 2: 고속버스 이용</h5>
+                  <p><strong>서울남부터미널</strong>에서 하루 4~6회 운행되는 하동 버스터미널 직행 고속버스를 이용합니다(약 4시간 소요).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Busan -->
+            <div class="accordion-item" onclick="toggleAccordion(this)">
+              <div class="accordion-header">
+                <h4><i data-lucide="bus"></i> 부산/영남권에서 오는 방법</h4>
+                <i data-lucide="chevron-down" class="arrow"></i>
+              </div>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  <h5>방법 1: 직행 시외버스 이용</h5>
+                  <p><strong>부산 사상(서부) 시외버스터미널</strong>에서 하동행 직행 시외버스를 승차합니다(약 2시간 20분 소요, 1~2시간마다 운행).</p>
+                  <h5>방법 2: 열차 여행 코스</h5>
+                  <p><strong>부산역</strong> 또는 <strong>사상역</strong>에서 출발하여 낙동강과 남도 철길 풍경을 관통해 하동역까지 가는 무궁화호 열차를 탑승합니다(약 3시간 소요).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Transit -->
+            <div class="accordion-item" onclick="toggleAccordion(this)">
+              <div class="accordion-header">
+                <h4><i data-lucide="milestone"></i> 하동 관내 대중교통 이용 안내</h4>
+                <i data-lucide="chevron-down" class="arrow"></i>
+              </div>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  <h5>1. 하동 농어촌 버스</h5>
+                  <p>하동터미널에서 화개장터, 쌍계사, 악양(최참판댁) 등 주요 지점을 순환 운행합니다. 다만 농어촌 버스 특성상 배차 간격이 다소 넓으므로(약 30분에서 1시간 반 간격), 역이나 터미널 승강장에 게재된 최신 버스 운행 시간표를 반드시 촬영 또는 메모해 두시기 바랍니다.</p>
+                  <h5>2. 하동 행복 관광택시</h5>
+                  <p>대중교통 대기 시간 없이 명소를 편하게 일주하고 싶은 관광객을 위해 관광택시 대절 서비스를 운영합니다. 기사님의 로컬 안내 설명과 함께 반나절 코스(4시간, 약 5만원) 혹은 온종일 코스(8시간, 약 8만원)로 이용이 가능합니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <br><br>
+          <h3>외국인을 위한 서바이벌 여행 한국어</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 20px;">표현 카드를 클릭하면 브라우저의 한국어 인공지능 보이스 음성 발음(Speech Synthesis)이 재생됩니다.</p>
+          
+          <div class="phrasebook-grid">
+            <div class="phrase-card" onclick="speakPhrase('안녕하세요', this)">
+              <div class="phrase-content">
+                <h4>기본 인사</h4>
+                <p class="phrase-ko">안녕하세요</p>
+                <p class="phrase-en">"An-nyeong-ha-se-yo" (Hello / Good day)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+
+            <div class="phrase-card" onclick="speakPhrase('감사합니다', this)">
+              <div class="phrase-content">
+                <h4>감사 표현</h4>
+                <p class="phrase-ko">감사합니다</p>
+                <p class="phrase-en">"Gam-sa-ham-ni-da" (Thank you)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+
+            <div class="phrase-card" onclick="speakPhrase('화개장터로 가주세요', this)">
+              <div class="phrase-content">
+                <h4>이동 및 길 찾기</h4>
+                <p class="phrase-ko">화개장터로 가주세요</p>
+                <p class="phrase-en">"Hwagae-jang-teo-ro ga-ju-se-yo" (To Hwagae Market, please)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+
+            <div class="phrase-card" onclick="speakPhrase('이것은 얼마입니까?', this)">
+              <div class="phrase-content">
+                <h4>물건 살 때</h4>
+                <p class="phrase-ko">이것은 얼마입니까?</p>
+                <p class="phrase-en">"I-geo-seun eol-ma-im-ni-kka?" (How much is this?)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+
+            <div class="phrase-card" onclick="speakPhrase('영어 메뉴판이 있습니까?', this)">
+              <div class="phrase-content">
+                <h4>식당 주문</h4>
+                <p class="phrase-ko">영어 메뉴판이 있습니까?</p>
+                <p class="phrase-en">"Yeong-eo me-nyu-pan-i it-seum-ni-kka?" (Do you have English menu?)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+
+            <div class="phrase-card" onclick="speakPhrase('도와주세요', this)">
+              <div class="phrase-content">
+                <h4>비상 상황</h4>
+                <p class="phrase-ko">도와주세요</p>
+                <p class="phrase-en">"Do-wa-ju-se-yo" (Please help me)</p>
+              </div>
+              <div class="phrase-play-btn">
+                <i data-lucide="volume-2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar (Calculator, contacts) -->
+        <div class="guide-sidebar">
+          
+          <!-- Currency Converter Box -->
+          <div class="utility-box">
+            <h4><i data-lucide="coins"></i> 달러 환산 계산기 (USD ⇄ KRW)</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">외국인 관광객의 한국 원화(KRW) 가치 인식을 돕기 위한 간편 변환기입니다.</p>
+            <div class="converter-inputs">
+              <div class="input-group-calc">
+                <input type="number" id="usd-amount" value="10" oninput="convertCurrency('USD')">
+                <span>달러 (USD $)</span>
+              </div>
+              <div class="input-group-calc">
+                <input type="number" id="krw-amount" value="13800" oninput="convertCurrency('KRW')">
+                <span>원화 (KRW ₩)</span>
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 12px; text-align: center;">
+              * 적용 환율 예시: 1달러(USD) ≈ 1,380원(KRW) 기준
+            </div>
+          </div>
+
+          <!-- Emergency Numbers -->
+          <div class="utility-box">
+            <h4><i data-lucide="phone-call"></i> 긴급 및 헬프라인 연락처</h4>
+            <div class="emergency-list">
+              <div class="emergency-item">
+                <span class="emergency-name">경찰긴급신고</span>
+                <span class="emergency-num">112</span>
+              </div>
+              <div class="emergency-item">
+                <span class="emergency-name">소방 및 응급 구조대</span>
+                <span class="emergency-num">119</span>
+              </div>
+              <div class="emergency-item">
+                <span class="emergency-name">관광통역 안내전화 (24/7)</span>
+                <span class="emergency-num">1330</span>
+              </div>
+              <div class="emergency-item">
+                <span class="emergency-name">하동군 보건소 의무지원</span>
+                <span class="emergency-num">055-880-6600</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ATTRACTION DETAILS MODAL OVERLAY -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-container">
+      <div class="modal-close-btn" onclick="closeModal()">
+        <i data-lucide="x"></i>
+      </div>
+      <img id="modal-hero-img" src="" alt="" class="modal-img-hero">
+      
+      <div class="modal-body">
+        <div class="modal-header-meta">
+          <span class="modal-cat-tag" id="modal-tag">NATURE</span>
+        </div>
+        <h2 id="modal-title">관광지 타이틀</h2>
+        <p class="modal-description" id="modal-desc">상세 설명이 나타나는 자리입니다.</p>
+        
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <h4><i data-lucide="map-pin" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 4px;"></i> 위치 정보</h4>
+            <p id="modal-info-loc">대한민국 경상남도 하동군</p>
+          </div>
+          <div class="modal-info-item">
+            <h4><i data-lucide="clock" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 4px;"></i> 권장 관람 시간</h4>
+            <p id="modal-info-hours">09:00 - 18:00</p>
+          </div>
+          <div class="modal-info-item">
+            <h4><i data-lucide="ticket" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 4px;"></i> 이용 요금 / 입장료</h4>
+            <p id="modal-info-fee">무료</p>
+          </div>
+          <div class="modal-info-item">
+            <h4><i data-lucide="bus" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 4px;"></i> 대중교통 찾아가는 법</h4>
+            <p id="modal-info-transit">하동 터미널에서 농어촌 버스를 이용하세요</p>
+          </div>
+        </div>
+
+        <!-- Mock Reviews -->
+        <div class="modal-reviews-section">
+          <h3>최근 방문자 리뷰</h3>
+          <div class="reviews-list" id="modal-reviews-list">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h3>디스커버 하동</h3>
+          <p>하동을 방문하는 내외국인 관광객을 위한 고품격 디지털 여행 가이드 포털입니다. 편리한 스마트 동선 계획 도구와 향토 문화 가이드를 조화롭게 융합하였습니다.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon-btn" aria-label="인스타그램 공식 채널">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="페이스북 채널">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="유튜브 가이드 채널">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-youtube"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><polygon points="10 15 15 12 10 9"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>콘텐츠 바로가기</h4>
+          <ul>
+            <li><a href="#explore" onclick="switchSection('explore'); filterByTag('nature')">자연/힐링 명소</a></li>
+            <li><a href="#explore" onclick="switchSection('explore'); filterByTag('culture')">천년 사찰 탐방</a></li>
+            <li><a href="#explore" onclick="switchSection('explore'); filterByTag('adventure')">레저/액티비티 체험</a></li>
+            <li><a href="#tea-gastronomy" onclick="switchSection('tea-gastronomy')">1,200년 하동 야생 녹차</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>하동군 관광 안내소</h4>
+          <p><i data-lucide="phone" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 6px;"></i> +82-55-880-2380</p>
+          <p><i data-lucide="map-pin" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 6px;"></i> 경상남도 하동군 경서대로 21 (하동군청)</p>
+          <p><i data-lucide="globe" style="width: 14px; height: 14px; vertical-align: text-top; margin-right: 6px;"></i> hadong.go.kr/tour</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 하동군청 관광진흥개발협회. 내외국인 관광객을 위한 디지털 가이드 포털입니다.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
